@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16
+    container_name: odoo20-postgres
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: crazyland_odoo
+      POSTGRES_PASSWORD: 3r8HKQ&U2g60me
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data 
+
+    restart: unless-stopped
+
+  odoo:
+    image: odoo:20.0
+    container_name: odoo20-community
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./addons/custom:/mnt/extra-addons       # custom modules
+      - ./config:/etc/odoo  # odoo config
+      - ./data/odoo:/var/lib/odoo   # filestore + sessions
+      - ./logs:/var/log/odoo   # logs
+
+    restart: unless-stopped
